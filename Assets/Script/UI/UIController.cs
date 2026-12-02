@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// <summary>
 /// 负责打开/关闭 TaskUI 与 NoteUI（NoteUI 暂为占位）。
@@ -21,7 +22,13 @@ public class UIController : MonoBehaviour
 
     public bool IsNoteOpen => (noteUI != null && noteUI.IsVisible) ;
 
-    private void Awake() => Instance = this;
+    private void Awake()
+    {
+        Instance = this;
+
+        if (notebookButton != null && notebookButton.TryGetComponent<Button>(out var nbBtn))
+            nbBtn.onClick.AddListener(ToggleNoteUI);
+    }
 
     private void OnEnable()
     {
@@ -100,6 +107,24 @@ public class UIController : MonoBehaviour
             return;
         }
 
+        if (IsNoteOpen)
+            CloseAll();
+        else
+            OpenNote();
+    }
+
+    public void ToggleTaskUI()
+    {
+        if (taskUI == null) return;
+        if (taskUI.IsVisible)
+            CloseAll();
+        else
+            OpenTask();
+    }
+
+    public void ToggleNoteUI()
+    {
+        if (noteUI == null) return;
         if (IsNoteOpen)
             CloseAll();
         else

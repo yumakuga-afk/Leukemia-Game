@@ -10,6 +10,8 @@ public class TaskUI : MonoBehaviour
 {
     [SerializeField]
     private GameObject panel;
+    [SerializeField]
+    private Button closeButton;
 
     [SerializeField]
     private RectTransform taskContent;
@@ -40,6 +42,19 @@ public class TaskUI : MonoBehaviour
     {
         if (panel != null)
             panel.SetActive(false);
+
+        if (closeButton != null)
+            closeButton.onClick.AddListener(ClosePanel);
+
+        ShowDetails(null);
+    }
+
+    private void ClosePanel()
+    {
+        if (UIController.Instance != null)
+            UIController.Instance.CloseAll();
+        else
+            SetVisible(false);
     }
 
     void OnEnable()
@@ -91,7 +106,14 @@ public class TaskUI : MonoBehaviour
         lastDisplayTask = temp;
 
         if (rows.Count > 0)
+        {
             EventSystem.current?.SetSelectedGameObject(rows[0].gameObject);
+            ShowDetails(temp[0]);
+        }
+        else
+        {
+            ShowDetails(null);
+        }
     }
 
     private void ClearRows()
@@ -120,27 +142,23 @@ public class TaskUI : MonoBehaviour
         BindSelection(button, () => ShowDetails(task));
     }
 
-    // 键盘或手柄移到按钮时，Select 事件立即更新右侧。
+    // 键盘或手柄移到按钮时，Select 事件立即更新右侧（使用 SelectableNotifyRelay 避免阻断触屏滑动）。
     private static void BindSelection(Button button, UnityEngine.Events.UnityAction show)
     {
-        //Add EventTrigger to object, 
-        EventTrigger trigger = button.gameObject.AddComponent<EventTrigger>();
-        //Make Event for EventRigger, this mean select event
-        var entry = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-
-        //Add show to this event
-        entry.callback.AddListener(x => show());
-        //Add event to EventTrigger
-        trigger.triggers.Add(entry);
+        var relay = button.gameObject.AddComponent<SelectableNotifyRelay>();
+        relay.onSelected = show;
 
         button.onClick.AddListener(show);
     }
 
     private void ShowDetails(TaskDefinition task)
     {
-        title.text = task == null ? "" : TextHighlightUtil.Format(GetTaskTitle(task), highlightColor);
-        description.text = task == null ? "" : TextHighlightUtil.Format(task.description, highlightColor);
-        target.text = task == null ? "" : TextHighlightUtil.Format(task.target, highlightColor);
+        if (title != null)
+            title.text = task == null ? "" : TextHighlightUtil.Format(GetTaskTitle(task), highlightColor);
+        if (description != null)
+            description.text = task == null ? "" : TextHighlightUtil.Format(task.description, highlightColor);
+        if (target != null)
+            target.text = task == null ? "" : TextHighlightUtil.Format(task.target, highlightColor);
     }
 
     private static string GetTaskTitle(TaskDefinition task)

@@ -1,8 +1,15 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    public static PlayerInteraction Instance { get; private set; }
+    public static event Action<InteractableObject> OnTargetChanged;
+
+    public InteractableObject CurrentTarget => currentTarget;
+    public LayerMask InteractableLayer => interactableLayer;
+
     private InteractableObject currentTarget;
     
     [Header("Detection")]
@@ -19,28 +26,42 @@ public class PlayerInteraction : MonoBehaviour
 
    
 
+    private void Awake() => Instance = this;
+
     private void OnEnable()
     {
+        if (interactAction == null) return;
         interactAction.action.Enable();
         interactAction.action.performed += OnInteract;
     }
 
     private void OnDisable()
     {
+        if (interactAction == null) return;
         interactAction.action.performed -= OnInteract;
         interactAction.action.Disable();
     }
 
-    private void OnInteract(InputAction.CallbackContext context)
+    private void OnInteract(InputAction.CallbackContext context) => PerformInteract();
+
+    public void PerformInteract()
     {
         if (SpeakerInputLock.IsLocked) return;
 
-        Debug.Log("Interact pressed");
-
         if (currentTarget != null)
         {
-            currentTarget.Interact();   
+            currentTarget.Interact();
         }
+    }
+
+    public bool IsWithinReach(Collider2D col, InteractableObject interactable)
+    {
+        if (interactable == null || col == null) return false;
+        if (interactable == currentTarget) return true;
+
+        float maxReach = castDistance + Mathf.Max(boxSize.x, boxSize.y) * 0.5f;
+        float dist = Vector2.Distance(col.ClosestPoint(transform.position), transform.position);
+        return dist <= maxReach;
     }
 
 
@@ -139,5 +160,6 @@ public class PlayerInteraction : MonoBehaviour
         currentTarget = newTarget;
 
         currentTarget?.ShowHighlight();
+        OnTargetChanged?.Invoke(currentTarget);
     }
 }

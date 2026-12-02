@@ -52,6 +52,7 @@ public class NoteUI : MonoBehaviour
     private int currentChapter = 1;
     private readonly List<Button> spawnedButtons = new();
     private NoteDefinition currentSelectedNote;
+    private bool hudButtonUnlocked;
 
     private GameObject PanelRoot => panel != null ? panel : gameObject;
     public bool IsVisible => PanelRoot != null && PanelRoot.activeSelf;
@@ -84,11 +85,22 @@ public class NoteUI : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.NoteUnlocked += OnNoteUnlocked;
+        SpeakerInputLock.OnLockChanged += OnLockChanged;
+        RefreshHudButtonVisibility();
     }
 
     private void OnDisable()
     {
         GameEvents.NoteUnlocked -= OnNoteUnlocked;
+        SpeakerInputLock.OnLockChanged -= OnLockChanged;
+    }
+
+    private void OnLockChanged(bool _) => RefreshHudButtonVisibility();
+
+    private void RefreshHudButtonVisibility()
+    {
+        if (hudButton != null)
+            hudButton.SetActive(hudButtonUnlocked && !SpeakerInputLock.IsLocked);
     }
 
     private void OnNoteUnlocked(NoteDefinition note)
@@ -119,8 +131,8 @@ public class NoteUI : MonoBehaviour
 
     public void SetHudButtonVisible(bool visible)
     {
-        if (hudButton != null)
-            hudButton.SetActive(visible);
+        hudButtonUnlocked = visible;
+        RefreshHudButtonVisibility();
     }
 
     public void OpenFromHudButton()
@@ -273,10 +285,8 @@ public class NoteUI : MonoBehaviour
 
     private static void BindSelection(Button button, UnityEngine.Events.UnityAction show)
     {
-        var trigger = button.gameObject.AddComponent<EventTrigger>();
-        var entry = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-        entry.callback.AddListener(_ => show());
-        trigger.triggers.Add(entry);
+        var relay = button.gameObject.AddComponent<SelectableNotifyRelay>();
+        relay.onSelected = show;
 
         button.onClick.AddListener(show);
     }

@@ -24,6 +24,7 @@ public class DialogueUI : MonoBehaviour
 
     [Header("Press continue")]
     [SerializeField] private InputActionReference clickCatcher;
+    [SerializeField] private Button tapAdvanceButton;
 
     [Header("Highlighting")]
     [SerializeField] private Color highlightColor = new Color(1f, 0.8f, 0.2f);
@@ -43,18 +44,26 @@ public class DialogueUI : MonoBehaviour
             return;
         Instance = this;
         panel.SetActive(false);
-       
+
+        if (tapAdvanceButton != null)
+            tapAdvanceButton.onClick.AddListener(RequestAdvance);
     }
 
     void OnEnable()
     {
-        clickCatcher.action.Enable();
-        clickCatcher.action.performed += OnClickCatcher;
+        if (clickCatcher != null)
+        {
+            clickCatcher.action.Enable();
+            clickCatcher.action.performed += OnClickCatcher;
+        }
     }
     void OnDisable()
     {
-        clickCatcher.action.Disable();
-        clickCatcher.action.performed -= OnClickCatcher;
+        if (clickCatcher != null)
+        {
+            clickCatcher.action.Disable();
+            clickCatcher.action.performed -= OnClickCatcher;
+        }
     }
 
     public void SetVisible(bool shouldShow)
@@ -159,6 +168,12 @@ public class DialogueUI : MonoBehaviour
 
 
     private void OnClickCatcher(InputAction.CallbackContext context)
+    {
+        if (context.control?.device is UnityEngine.InputSystem.Pointer) return;
+        RequestAdvance();
+    }
+
+    public void RequestAdvance()
     {
         if (panel == null || !panel.activeInHierarchy || choiceContainer.activeSelf) return;
 

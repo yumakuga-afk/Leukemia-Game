@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71104d742d24f66a817ac05f1574c7b, type: 3}
+  m_Name: Cond_KeyClueUnlocked
+  m_EditorClassIdentifier: 
+  requiredNotes:
+  - {fileID: 11400000, guid: 4b6411d8f300b79438ffbb809cf17b0e, type: 2}

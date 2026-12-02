@@ -8,16 +8,24 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class UIController : MonoBehaviour
 {
+    public static UIController Instance;
 
     //Got Prefab get TaskUICanva
     [SerializeField] private TaskUI taskUI;
-    [SerializeField] private GameObject noteRoot; // NoteUI 占位，本次留空
+    [SerializeField] private NoteUI noteUI;
+    [SerializeField] private GameObject notebookButton; // 笔记本入口按钮
 
     [SerializeField] private InputActionReference taskToggle;
     [SerializeField] private InputActionReference noteToggle;
 
+    public bool IsNoteOpen => (noteUI != null && noteUI.IsVisible) ;
+
+    private void Awake() => Instance = this;
+
     private void OnEnable()
     {
+        GameEvents.UIVisibilityChanged += UpdateUILockState;
+
         if (taskToggle != null)
         {
             taskToggle.action.Enable();
@@ -33,6 +41,8 @@ public class UIController : MonoBehaviour
 
     private void OnDisable()
     {
+        GameEvents.UIVisibilityChanged -= UpdateUILockState;
+
         if (taskToggle != null)
         {
             taskToggle.action.performed -= OnTaskToggle;
@@ -44,40 +54,88 @@ public class UIController : MonoBehaviour
             noteToggle.action.performed -= OnNoteToggle;
             noteToggle.action.Disable();
         }
+
+        if (isUILocked)
+        {
+            isUILocked = false;
+            SpeakerInputLock.Unlock();
+        }
+    }
+
+    private bool isUILocked = false;
+
+    private void UpdateUILockState()
+    {
+        bool anyOpen = (taskUI != null && taskUI.IsVisible) || IsNoteOpen;
+        if (anyOpen && !isUILocked)
+        {
+            isUILocked = true;
+            SpeakerInputLock.Lock();
+        }
+        else if (!anyOpen && isUILocked)
+        {
+            isUILocked = false;
+            SpeakerInputLock.Unlock();
+        }
     }
 
     private void OnTaskToggle(InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
+        if (!context.performed || taskUI == null) return;
 
-        bool willOpen = taskUI != null && !taskUI.IsVisible;
-        CloseAll();
-        if (willOpen)
-            taskUI.SetVisible(true);
+        if (taskUI.IsVisible)
+            CloseAll();
+        else
+            OpenTask();
     }
 
     private void OnNoteToggle(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
 
-        // NoteUI 未实现，占位。
-        if (noteRoot == null)
+        if (noteUI == null)
         {
-            Debug.Log("[UIController] NoteUI 尚未实现（占位）");
+            Debug.Log("[UIController] NoteUI 尚未在场景中挂载配置");
             return;
         }
 
-        bool willOpen = !noteRoot.activeSelf;
-        CloseAll();
-        if (willOpen)
-            noteRoot.SetActive(true);
+        if (IsNoteOpen)
+            CloseAll();
+        else
+            OpenNote();
     }
 
-    private void CloseAll()
+    public void ShowNotebookButton(bool show = true)
     {
-        if (taskUI != null)
+        if (notebookButton != null)
+            notebookButton.SetActive(show);
+    }
+
+    public void OpenTask()
+    {
+        if (taskUI == null) return;
+
+        // 先开新界面再关旧界面，确保切换期间输入锁不会中断
+        taskUI.SetVisible(true);
+        if (noteUI != null && noteUI.IsVisible)
+            noteUI.SetVisible(false);
+    }
+
+    public void OpenNote()
+    {
+        if (noteUI == null) return;
+
+        // 先开新界面再关旧界面，确保切换期间输入锁不会中断
+        noteUI.SetVisible(true);
+        if (taskUI != null && taskUI.IsVisible)
             taskUI.SetVisible(false);
-        if (noteRoot != null)
-            noteRoot.SetActive(false);
+    }
+
+    public void CloseAll()
+    {
+        if (taskUI != null && taskUI.IsVisible)
+            taskUI.SetVisible(false);
+        if (noteUI != null && noteUI.IsVisible)
+            noteUI.SetVisible(false);
     }
 }

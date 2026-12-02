@@ -13,19 +13,39 @@ public static class InkStateBinder
     /// <summary>C# → Ink</summary>
     public static void Write(Story story, TaskDefinition task)
     {
-        var state = TaskManager.Instance.GetState(task);
+        if (story == null) return;
 
-        story.variablesState[TaskIdVar] = task.Id; // GUID；当前 Ink 尚未读取此值
-        story.variablesState[TaskStateVar] = (float)state;
-        story.variablesState[HasRequiredItemsVar] =
-            TaskManager.Instance.HasRequiredItems(task) ? 1f : 0f;
-        story.variablesState[HasRequiredObjectsVar] =
-            TaskManager.Instance.HasRequiredInteractions(task) ? 1f : 0f;
+        if (task != null)
+        {
+            var state = TaskManager.Instance.GetState(task);
+            SetVarIfExists(story, TaskIdVar, task.Id); // GUID；当前 Ink 尚未读取此值
+            SetVarIfExists(story, TaskStateVar, (float)state);
+            SetVarIfExists(story, HasRequiredItemsVar,
+                TaskManager.Instance.HasRequiredItems(task) ? 1f : 0f);
+            SetVarIfExists(story, HasRequiredObjectsVar,
+                TaskManager.Instance.HasRequiredInteractions(task) ? 1f : 0f);
+            return;
+        }
+
+        // 重置变量，避免多个条目复用同一 TextAsset 时残留上一任务的变量状态
+        SetVarIfExists(story, TaskIdVar, string.Empty);
+        SetVarIfExists(story, TaskStateVar, 0f);
+        SetVarIfExists(story, HasRequiredItemsVar, 0f);
+        SetVarIfExists(story, HasRequiredObjectsVar, 0f);
+    }
+
+    private static void SetVarIfExists(Story story, string name, object value)
+    {
+        if (story.variablesState.GlobalVariableExistsWithName(name))
+            story.variablesState[name] = value;
     }
 
     /// <summary>Ink → C#</summary>
     public static TaskState ReadTaskState(Story story)
     {
+        if (story == null || !story.variablesState.GlobalVariableExistsWithName(TaskStateVar))
+            return TaskState.NotStarted;
+
         object v = story.variablesState[TaskStateVar];
         int i = Convert.ToInt32(v);
         if (i <= 0) return TaskState.NotStarted;

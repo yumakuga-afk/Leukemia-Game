@@ -25,6 +25,9 @@ public class DialogueUI : MonoBehaviour
     [Header("Press continue")]
     [SerializeField] private InputActionReference clickCatcher;
 
+    [Header("Highlighting")]
+    [SerializeField] private Color highlightColor = new Color(1f, 0.8f, 0.2f);
+
     
     [Tooltip("Seconds between each character")]
     public float charInterval = 0.03f;
@@ -45,22 +48,19 @@ public class DialogueUI : MonoBehaviour
 
     void OnEnable()
     {
-        SpeakerInputLock.OnLockChanged +=ShowDialogue;
         clickCatcher.action.Enable();
         clickCatcher.action.performed += OnClickCatcher;
-
     }
     void OnDisable()
     {
-        SpeakerInputLock.OnLockChanged -=ShowDialogue;
         clickCatcher.action.Disable();
         clickCatcher.action.performed -= OnClickCatcher;
-
     }
 
-    private void ShowDialogue(bool shouldShow)
+    public void SetVisible(bool shouldShow)
     {
-        panel.SetActive(shouldShow);
+        if (panel != null)
+            panel.SetActive(shouldShow);
     }
 
 
@@ -69,9 +69,20 @@ public class DialogueUI : MonoBehaviour
     // ============ 单行显示 ============
    public IEnumerator ShowLine(string line, List<string> currentTags, bool waitForClick)
     {
+        if (panel != null && !panel.activeSelf)
+            panel.SetActive(true);
+
         ClearChoices();
         speakerText.text = ExtractSpeaker(currentTags) ?? "";
-        contentText.text = line;
+
+        string formattedText = TextHighlightUtil.Format(line, highlightColor);
+        if (IsLineHighlighted(currentTags))
+        {
+            string hex = ColorUtility.ToHtmlStringRGB(highlightColor);
+            formattedText = $"<color=#{hex}><b>{formattedText}</b></color>";
+        }
+
+        contentText.text = formattedText;
         contentText.maxVisibleCharacters = 0;
         // contentText.ForceMeshUpdate();
         // just wait a frame to updata mesh
@@ -149,9 +160,7 @@ public class DialogueUI : MonoBehaviour
 
     private void OnClickCatcher(InputAction.CallbackContext context)
     {
-
-        if (choiceContainer.activeSelf) return;
-        Debug.Log("work");
+        if (panel == null || !panel.activeInHierarchy || choiceContainer.activeSelf) return;
 
         advanceRequested = true;
     }
@@ -165,5 +174,18 @@ public class DialogueUI : MonoBehaviour
                 return trim.Substring("speaker:".Length).Trim();
         }
         return null;
+    }
+
+    private bool IsLineHighlighted(List<string> tags)
+    {
+        if (tags == null) return false;
+        foreach (var t in tags)
+        {
+            var trim = t.Trim();
+            if (trim.Equals("highlight", StringComparison.OrdinalIgnoreCase) ||
+                trim.Equals("important", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+        return false;
     }
 }

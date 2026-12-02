@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b754fa994117cf4e8552765e9699014, type: 3}
   m_Name: Note_KeyClue
   m_EditorClassIdentifier: 
-  noteId: note_key_clue
-  content: some note of this.
-  conditions:
-  - {fileID: 11400000, guid: 1c57899b7be88bc46bfa04f807811415, type: 2}
-  - {fileID: 11400000, guid: ae63710908facee4685dbd45a99772f3, type: 2}
+  id: 4b6411d8f300b79438ffbb809cf17b0e
+  description: 
+  chapter: 1
+  isMilestone: 0
+  category: 0
+  title: Key Clue
+  content: The old ruins door requires an ==Old Key== to open. Check the surroundings.
+  illustration: {fileID: 0}
+  caption: 
+  conditions: []

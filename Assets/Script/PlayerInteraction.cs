@@ -33,6 +33,8 @@ public class PlayerInteraction : MonoBehaviour
 
     private void OnInteract(InputAction.CallbackContext context)
     {
+        if (SpeakerInputLock.IsLocked) return;
+
         Debug.Log("Interact pressed");
 
         if (currentTarget != null)

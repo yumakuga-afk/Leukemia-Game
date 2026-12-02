@@ -26,6 +26,9 @@ public class TaskUI : MonoBehaviour
 
     private TMP_Text target;
 
+    [Header("Highlighting")]
+    [SerializeField] private Color highlightColor = new Color(1f, 0.8f, 0.2f);
+
     private List<TaskDefinition> lastDisplayTask;
     private readonly List<Button> rows = new();
 
@@ -58,6 +61,8 @@ public class TaskUI : MonoBehaviour
 
         if (visible)
             Refresh();
+
+        GameEvents.RaiseUIVisibilityChanged();
     }
 
     private void OnTaskChanged(TaskDefinition task) => Refresh();
@@ -133,9 +138,9 @@ public class TaskUI : MonoBehaviour
 
     private void ShowDetails(TaskDefinition task)
     {
-        title.text = task == null ? "" : GetTaskTitle(task);
-        description.text = task?.description ?? "";
-        target.text = task?.target ?? "";
+        title.text = task == null ? "" : TextHighlightUtil.Format(GetTaskTitle(task), highlightColor);
+        description.text = task == null ? "" : TextHighlightUtil.Format(task.description, highlightColor);
+        target.text = task == null ? "" : TextHighlightUtil.Format(task.target, highlightColor);
     }
 
     private static string GetTaskTitle(TaskDefinition task)

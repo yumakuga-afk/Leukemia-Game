@@ -15,17 +15,17 @@ public abstract class InteractableObject : MonoBehaviour
     /// </summary>
     public void ShowHighlight()
     {
-        if(mat !=null)
-            mat.color = new Color(mat.color.r,mat.color.g,mat.color.b, 1f);
+        // if(mat !=null)
+        //     mat.color = new Color(mat.color.r,mat.color.g,mat.color.b, 1f);
     }
 
     public void HideHighlight()
     {
-        if(mat != null)
-        {
-            // Debug.Log("work");
-             mat.color = new Color(mat.color.r,mat.color.g,mat.color.b, 0f);
-        }
+        // if(mat != null)
+        // {
+        //     // Debug.Log("work");
+        //      mat.color = new Color(mat.color.r,mat.color.g,mat.color.b, 0f);
+        // }
     }
 
 

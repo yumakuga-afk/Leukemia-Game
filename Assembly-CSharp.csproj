@@ -81,13 +81,16 @@
     <Compile Include="Assets\Script\Core\InteractableRegistry.cs" />
     <Compile Include="Assets\Script\Core\GameRoot.cs" />
     <Compile Include="Assets\Script\Data\TaskDefinition.cs" />
+    <Compile Include="Assets\Script\UI\TextHighlightUtil.cs" />
     <Compile Include="Assets\ScriptsOld\Dialogue\Chat2.cs" />
     <Compile Include="Assets\Ink\Demos\Basic Demo\Scripts\QuitGameOnKeypress.cs" />
     <Compile Include="Assets\Script\Bridge\InkStateBinder.cs" />
     <Compile Include="Assets\Script\UI\TaskUI.cs" />
     <Compile Include="Assets\ScriptsOld\BackgroundController.cs" />
     <Compile Include="Assets\Script\Core\WorldState.cs" />
+    <Compile Include="Assets\Script\Condition\NotesUnlockedCondition.cs" />
     <Compile Include="Assets\ScriptsOld\Dialouge.cs" />
+    <Compile Include="Assets\Script\Core\MapObstacle.cs" />
     <Compile Include="Assets\Script\Data\NoteDefinition.cs" />
     <Compile Include="Assets\Script\Data\InteractableDefinition.cs" />
     <Compile Include="Assets\ScriptsOld\Placeholder\NPCJournalInteraction.cs" />
@@ -101,6 +104,7 @@
     <Compile Include="Assets\Script\Data\ItemDefinition.cs" />
     <Compile Include="Assets\Script\PlayerInteraction.cs" />
     <Compile Include="Assets\ScriptsOld\Cheat Driver.cs" />
+    <Compile Include="Assets\Script\UI\NoteUI.cs" />
     <Compile Include="Assets\ScriptsOld\Dialogue\Chat5.cs" />
     <Compile Include="Assets\ScriptsOld\Placeholder\QuestDefinition.cs" />
     <Compile Include="Assets\ScriptsOld\System\SaveManager.cs" />

@@ -122,6 +122,7 @@ MonoBehaviour:
   choiceContainer: {fileID: 2149238470369938079}
   choiceButtonPrefab: {fileID: 9136265088087235814, guid: 8a4bb95fcd3e48b4bac50fcbd92e9e15, type: 3}
   clickCatcher: {fileID: 3001919216989983466, guid: 03906983c86096b448717b849078973a, type: 3}
+  highlightColor: {r: 1, g: 0.8, b: 0.2, a: 1}
   charInterval: 0.03
 --- !u!1 &1195245950902315190
 GameObject:
@@ -497,7 +498,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6486256751510797080
 RectTransform:
   m_ObjectHideFlags: 0

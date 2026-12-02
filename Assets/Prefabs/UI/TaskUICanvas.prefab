@@ -694,7 +694,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 9, y: 0.000028780292}
+  m_AnchoredPosition: {x: 9, y: -0.00027239614}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &9206157870012372676
@@ -824,7 +824,6 @@ GameObject:
   - component: {fileID: 3614323517077756045}
   - component: {fileID: 14354992432541505}
   - component: {fileID: 6318158136375404497}
-  - component: {fileID: 1026002234419788537}
   m_Layer: 5
   m_Name: TaskPanel
   m_TagString: Untagged
@@ -921,23 +920,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1026002234419788537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2552529269496833258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d29fcc89a6df3342ae8f069e08858fe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  taskContent: {fileID: 5822883083844922663}
-  taskButtonPrefab: {fileID: 3220196937929557880, guid: e12ceeb18ae04f740aa3b330129c45ea, type: 3}
-  title: {fileID: 1447387561906324347}
-  description: {fileID: 8593800290646763669}
-  target: {fileID: 3952245831734257064}
 --- !u!1 &2614440245042581622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213,7 +1195,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5923933104858368919}
   m_HandleRect: {fileID: 2009115829369932526}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1504,6 +1486,7 @@ GameObject:
   - component: {fileID: 5698362622124611556}
   - component: {fileID: 8821180736617461345}
   - component: {fileID: 6579845373696480504}
+  - component: {fileID: 720877446034492025}
   m_Layer: 5
   m_Name: TaskUICanvas
   m_TagString: Untagged
@@ -1594,6 +1577,25 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &720877446034492025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6579906407563956148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d29fcc89a6df3342ae8f069e08858fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panel: {fileID: 2552529269496833258}
+  taskContent: {fileID: 5822883083844922663}
+  taskButtonPrefab: {fileID: 3220196937929557880, guid: e12ceeb18ae04f740aa3b330129c45ea, type: 3}
+  title: {fileID: 1447387561906324347}
+  description: {fileID: 8593800290646763669}
+  target: {fileID: 3952245831734257064}
+  highlightColor: {r: 1, g: 0.8, b: 0.2, a: 1}
 --- !u!1 &6666301364301259889
 GameObject:
   m_ObjectHideFlags: 0
@@ -1631,7 +1633,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000041484833}
+  m_AnchoredPosition: {x: 0, y: 0.000091552734}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &8963055628316019466

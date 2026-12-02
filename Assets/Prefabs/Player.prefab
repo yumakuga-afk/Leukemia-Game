@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5428548899663597752}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Camera Offset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,7 +46,9 @@ GameObject:
   - component: {fileID: 960653306031161240}
   - component: {fileID: 4869195216843931296}
   - component: {fileID: 4617626278296869703}
-  m_Layer: 0
+  - component: {fileID: 4682028142148816495}
+  - component: {fileID: 7546856692723670792}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -207,7 +209,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveAction: {fileID: -1680190386980627800, guid: 03906983c86096b448717b849078973a, type: 3}
   jumpAction: {fileID: 0}
-  interactAction: {fileID: 1120369429361536294, guid: 03906983c86096b448717b849078973a, type: 3}
   anim: {fileID: 4869195216843931296}
   moveSpeed: 5
   jumpForce: 10
@@ -257,3 +258,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textbox: {fileID: 0}
   textbox2: {fileID: 0}
+--- !u!114 &4682028142148816495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8507497931088565902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10061125362579d4db41a72111c087af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boxSize: {x: 1, y: 1.5}
+  castDistance: 1.5
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  interactAction: {fileID: -3662048113475435312, guid: 03906983c86096b448717b849078973a, type: 3}
+--- !u!114 &7546856692723670792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8507497931088565902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af809f8d00c3523438095e45e24e2615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  taskUI: {fileID: 0}
+  noteUI: {fileID: 0}
+  notebookButton: {fileID: 0}
+  taskToggle: {fileID: -2239798340006539141, guid: 03906983c86096b448717b849078973a, type: 3}
+  noteToggle: {fileID: 5372932144203270919, guid: 03906983c86096b448717b849078973a, type: 3}

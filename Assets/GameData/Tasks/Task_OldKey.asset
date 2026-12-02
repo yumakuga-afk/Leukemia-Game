@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Task_OldKey
   m_EditorClassIdentifier: 
   id: d74df889f8f27c5498080f4e9bb8353e
-  description: Go Find key
+  description: Go Find ==Rusty Key== in the ruins.
   requiredItems:
   - {fileID: 11400000, guid: 3d1790e43058ef34b9bf9aaa3ebeacfe, type: 2}
   requiredInteractables: []
   title: Old key
-  target: go Idk, but find key
+  target: Search the ruins and find the ==Rusty Key==
   changesMap: 0
   mapFlagKey: 

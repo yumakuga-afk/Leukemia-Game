@@ -31,4 +31,5 @@ I'm the Detective, and this is Rie. # speaker: Detective
 Nice to meet you. # speaker: Rie
 You can call me Bo. # speaker: Bo
 Then, Bo, we're on the case! # speaker: Detective
+~ task_state = 1
 -> END

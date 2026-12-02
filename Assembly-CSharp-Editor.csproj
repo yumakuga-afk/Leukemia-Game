@@ -65,6 +65,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Ink\Demos\Basic Demo\Scripts\Editor\BasicInkExampleEditor.cs" />
+    <Compile Include="Assets\Script\Editor\NPCInteractableTests.cs" />
+    <Compile Include="Assets\Script\Editor\FlagConditionDrawer.cs" />
     <Compile Include="Assets\Script\Editor\GameIdTools.cs" />
   </ItemGroup>
   <ItemGroup>

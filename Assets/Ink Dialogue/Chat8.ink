@@ -17,4 +17,5 @@ Besides, sweet as you all have been, you've already done more than enough. # spe
 Why, after this I bet I could have this whole place sprucened up by tomorrow! # speaker: Bo
 We'll be looking forward to it! # speaker: Detective & Rie
 \*Case \#3: Demo Discovery\*<br><br>Case Closed!
+~ task_state = 2
 -> END

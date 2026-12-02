@@ -9,8 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c76bd900ff7272d4ab467cd9bf3e9ce4, type: 3}
-  m_Name: Cond_TaskState
+  m_Script: {fileID: 11500000, guid: cb415482a5ee4774b87f53654b634c70, type: 3}
+  m_Name: Int_Sign_Directions
   m_EditorClassIdentifier: 
-  task: {fileID: 11400000, guid: d74df889f8f27c5498080f4e9bb8353e, type: 2}
-  minState: 1
+  id: 3cc88bdf0284427188ce2a757b12cd4f
+  description: 

@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b754fa994117cf4e8552765e9699014, type: 3}
-  m_Name: Note_KeyClue
+  m_Name: Note_RoutineDelays
   m_EditorClassIdentifier: 
-  id: 4b6411d8f300b79438ffbb809cf17b0e
+  id: 811920ea8a414e90a99f5b6975f9e929
   description: 
   chapter: 1
   isMilestone: 0
   category: 0
-  title: Key Clue
-  content: The old ruins door requires an ==Old Key== to open. Check the surroundings.
+  title: Routine Delays
+  content: The ==VTS== always has something going on and is routinely delayed — even an hour behind schedule.
   illustration: {fileID: 0}
   caption: 
-  conditions: []
+  conditions:
+  - {fileID: 11400000, guid: b10840a2f3ea43278cbfba60664128d1, type: 2}

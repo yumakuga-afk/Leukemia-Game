@@ -17,10 +17,9 @@ MonoBehaviour:
   chapter: 1
   isMilestone: 1
   category: 1
-  title: "\u3010\u533B\u5B66\u771F\u76F8\u3011\u767D\u8840\u75C5\u6027\u8840\u6D41\u6DE4\u6EE3"
-  content: "<b>\u767D\u8840\u75C5\u7EC6\u80DE\u6D78\u6DA6\u4E0E\u5FAE\u5FAA\u73AF\u6DE4\u6EE3
-    (Leukostasis)\uFF1A</b>\n\u5F53\u539F\u59CB\u5E7C\u7A1A\u767D\u7EC6\u80DE\u6076\u6027\u589E\u6B96\u65F6\uFF0C\u7EC6\u80DE\u4F53\u79EF\u5927\u4E14\u786C\u5EA6\u9AD8\uFF0C\u6613\u5728
-    ==\u80BA\u90E8\u6BEB\u7EC6\u8840\u7BA1\u7F51== \u7C98\u9644\u805A\u96C6\uFF0C\u963B\u788D\u7EA2\u7EC6\u80DE\u643A\u6C27\u8FD0\u8F93\uFF0C\u662F\u767D\u8840\u75C5\u6025\u6027\u671F\u7684\u5371\u91CD\u5E76\u53D1\u75C7\u3002"
+  title: "[Medical Truth] Leukostasis"
+  content: "<b>Leukemic Cell Infiltration & Leukostasis:</b>\nWhen immature white blood cells (blasts) proliferate rapidly, their large size and stiffness cause them to adhere and clump inside the ==pulmonary capillary network==, obstructing red blood cells from delivering oxygen—a critical complication of acute leukemia."
   illustration: {fileID: 0}
-  caption: "\u767D\u8840\u75C5\u7EC6\u80DE\u5835\u585E\u5FAE\u8840\u7BA1\u5207\u7247\u793A\u610F"
-  conditions: []
+  caption: "Cross-section of leukemic cells obstructing a microvessel"
+  conditions:
+  - {fileID: 11400000, guid: a685e5188f7a4c62b2f6f0e12e4da722, type: 2}

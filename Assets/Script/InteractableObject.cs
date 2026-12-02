@@ -6,7 +6,8 @@ public abstract class InteractableObject : MonoBehaviour
 
     protected virtual void Start()
     {
-        mat = GetComponent<Renderer>().material;
+        if (TryGetComponent<Renderer>(out var rend))
+            mat = rend.material;
         HideHighlight();
     }
     /// <summary>

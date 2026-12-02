@@ -1,8 +1,26 @@
 # 名字 → GUID 对照表
 
+- Int_Bo_Chat4  `e943dc9104044f58bcf32cb746ae4290`
+- Int_Chat2_Done  `4fd814ce0f994ab9984c8d8965142804`
+- Int_Chat3_Done  `d4c464c21db14046a00fef6c4810add6`
+- Int_Chat7_Done  `a184aba516ff4bf1ad77058d342776a5`
+- Int_Chat8_Done  `1da3b10046ed470899645707ea3571b2`
 - Int_NPC_Elder  `843e21d320e2ee0439152898c3718bb7`
+- Int_NotebookOpened  `5f019cacdb2248b6b1c3cb23ce8d0db8`
+- Int_Pipe_ALine  `0786ec154cbe49ae84f4793d0e5ada54`
+- Int_PlatformExit  `84ac4fe6256341cf951912931b29e440`
+- Int_RuinsDoor  `fc44c0b3898e59144b9775adcd5d8b5c`
+- Int_Sign_Directions  `3cc88bdf0284427188ce2a757b12cd4f`
+- Item_RustyKey  `3d1790e43058ef34b9bf9aaa3ebeacfe`
+- Note_ALineVessel  `e1e53eeb4f544d9eaccc81f51aa887c1`
 - Note_Chapter1_Summary  `7a42c63139464554ad036cc2e5a480ee`
+- Note_GeneralLocation  `242044b0a5f14136b56f9d927d207688`
+- Note_IncompetentManagement  `c9eaab3da1c245d8a7b550b38c397e79`
 - Note_KeyClue  `4b6411d8f300b79438ffbb809cf17b0e`
 - Note_Leukostasis  `5f958bebca614cdea2893792e10b7856`
+- Note_RoutineDelays  `811920ea8a414e90a99f5b6975f9e929`
+- Note_VacantVessel  `891a31988a52409082fa8f77e24c3c7d`
+- Task_Case2_NewInTown  `6932d6e829574d6aab0d67c334cddf7f`
+- Task_Case3_DemoDiscovery  `7760d3d94c664b81b3c70f072a41584f`
 - Task_OldKey  `d74df889f8f27c5498080f4e9bb8353e`
 - TestTask2  `ea3e54823c19be34aa8af65a038cda6b`

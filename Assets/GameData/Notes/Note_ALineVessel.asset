@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b754fa994117cf4e8552765e9699014, type: 3}
+  m_Name: Note_ALineVessel
+  m_EditorClassIdentifier: 
+  id: e1e53eeb4f544d9eaccc81f51aa887c1
+  description: 
+  chapter: 1
+  isMilestone: 0
+  category: 0
+  title: A-Line Vessel
+  content: A type of vessel that carries deliveries away from the ==Pulmonary Windworks==. If we find the Windworks, we'll be one step closer to solving the mystery!
+  illustration: {fileID: 0}
+  caption: 
+  conditions:
+  - {fileID: 11400000, guid: f05b94f81a9643ce9c58349d5d74e863, type: 2}

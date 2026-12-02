@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b754fa994117cf4e8552765e9699014, type: 3}
+  m_Name: Note_GeneralLocation
+  m_EditorClassIdentifier: 
+  id: 242044b0a5f14136b56f9d927d207688
+  description: 
+  chapter: 1
+  isMilestone: 0
+  category: 0
+  title: General Location
+  content: Right now we're between the ==VTS== and the ==Pulmonary Windworks==. Looks like we're still a long ways away from the ==Lymphatic Outpost==.
+  illustration: {fileID: 0}
+  caption: 
+  conditions:
+  - {fileID: 11400000, guid: 518f85914da6469ca6426cf0fd41c028, type: 2}

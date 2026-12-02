@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b83fd277cf61784448c308d8d2bb73d8, type: 3}
+  m_Name: Task_Case3_DemoDiscovery
+  m_EditorClassIdentifier: 
+  id: 7760d3d94c664b81b3c70f072a41584f
+  description: "==Bo== is at her wit's end waiting for her delayed ==energy delivery==. Investigate the vessels and find what happened to the ==RBR==!\r\nClient: Bo"
+  requiredItems: []
+  requiredInteractables:
+  - {fileID: 11400000, guid: 1da3b10046ed470899645707ea3571b2, type: 2}
+  title: "Case #3: Demo Discovery"
+  target: "Find the delayed ==RBR delivery== toward the ==Pulmonary Windworks=="
+  changesMap: 0
+  mapFlagKey: 

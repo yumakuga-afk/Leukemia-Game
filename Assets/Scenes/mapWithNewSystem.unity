@@ -558,28 +558,13 @@ GameObject:
   - component: {fileID: 227482835}
   - component: {fileID: 227482834}
   - component: {fileID: 227482833}
-  - component: {fileID: 227482832}
   m_Layer: 0
   m_Name: Event Square Bo
   m_TagString: Finish
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &227482832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227482831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0ce606cd8be8b645b862a0fb8b43539, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textbox: {fileID: 0}
-  textbox2: {fileID: 0}
+  m_IsActive: 0
 --- !u!50 &227482833
 Rigidbody2D:
   serializedVersion: 4
@@ -1010,9 +995,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   selfInteractable: {fileID: 0}
-  dialogues: []
+  dialogues:
+  - conditions:
+    - flagType: 3
+      mustExist: 1
+      task: {fileID: 0}
+      item: {fileID: 0}
+      interactable: {fileID: 11400000, guid: 5f019cacdb2248b6b1c3cb23ce8d0db8, type: 2}
+    inkJSON: {fileID: 4900000, guid: ecab50898dc9c6f449e571e670cad45b, type: 3}
+    task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+    stageInteractable: {fileID: 11400000, guid: 4fd814ce0f994ab9984c8d8965142804, type: 2}
+  - conditions:
+    - flagType: 3
+      mustExist: 1
+      task: {fileID: 0}
+      item: {fileID: 0}
+      interactable: {fileID: 11400000, guid: d4c464c21db14046a00fef6c4810add6, type: 2}
+    inkJSON: {fileID: 4900000, guid: 1a3d103d00b044a4c902c193fa2058d8, type: 3}
+    task: {fileID: 0}
+    stageInteractable: {fileID: 11400000, guid: 0786ec154cbe49ae84f4793d0e5ada54, type: 2}
+  - conditions:
+    - flagType: 1
+      mustExist: 1
+      task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+      item: {fileID: 0}
+      interactable: {fileID: 0}
+    inkJSON: {fileID: 4900000, guid: ab2e8536a2ae0444ca56d3e6c75c4165, type: 3}
+    task: {fileID: 11400000, guid: 7760d3d94c664b81b3c70f072a41584f, type: 2}
+    stageInteractable: {fileID: 11400000, guid: 1da3b10046ed470899645707ea3571b2, type: 2}
   task: {fileID: 0}
   inkJSON: {fileID: 4900000, guid: 614902bc5710a8e4da5d9ac2d4b58356, type: 3}
+  defaultVisible: 1
+  placements:
+  - conditions:
+    - flagType: 3
+      mustExist: 1
+      task: {fileID: 0}
+      item: {fileID: 0}
+      interactable: {fileID: 11400000, guid: d4c464c21db14046a00fef6c4810add6, type: 2}
+    visible: 1
+    targetPoint: {fileID: 286119782}
+  - conditions:
+    - flagType: 1
+      mustExist: 1
+      task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+      item: {fileID: 0}
+      interactable: {fileID: 0}
+    visible: 1
+    targetPoint: {fileID: 198821831}
 --- !u!1 &370152357
 GameObject:
   m_ObjectHideFlags: 0
@@ -2329,11 +2359,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 815212942}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0ce606cd8be8b645b862a0fb8b43539, type: 3}
+  m_Script: {fileID: 11500000, guid: 142900430e516334a9e92825fe6dcd87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textbox: {fileID: 0}
-  textbox2: {fileID: 0}
+  selfInteractable: {fileID: 11400000, guid: 0786ec154cbe49ae84f4793d0e5ada54, type: 2}
+  dialogues: []
+  task: {fileID: 0}
+  inkJSON: {fileID: 4900000, guid: 1a3d103d00b044a4c902c193fa2058d8, type: 3}
+  defaultVisible: 1
+  placements: []
 --- !u!1 &871988858
 GameObject:
   m_ObjectHideFlags: 0
@@ -7004,6 +7038,7 @@ GameObject:
   - component: {fileID: 1128331345}
   - component: {fileID: 1128331344}
   - component: {fileID: 1128331343}
+  - component: {fileID: 950000001}
   m_Layer: 0
   m_Name: Invisible Wall 1
   m_TagString: Untagged
@@ -7011,6 +7046,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &950000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128331342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f70e898cc20d2346be53304b446dacc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetFlagKey: WindworksPathUnlocked
+  activeWhenFlagPresent: 0
 --- !u!50 &1128331343
 Rigidbody2D:
   serializedVersion: 4
@@ -7451,11 +7500,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1197395125}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0ce606cd8be8b645b862a0fb8b43539, type: 3}
+  m_Script: {fileID: 11500000, guid: 142900430e516334a9e92825fe6dcd87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textbox: {fileID: 0}
-  textbox2: {fileID: 0}
+  selfInteractable: {fileID: 11400000, guid: 3cc88bdf0284427188ce2a757b12cd4f, type: 2}
+  dialogues: []
+  task: {fileID: 0}
+  inkJSON: {fileID: 4900000, guid: 43edfb297893e5749a863f2bf0b8d7e1, type: 3}
+  defaultVisible: 1
+  placements: []
 --- !u!50 &1197395127
 Rigidbody2D:
   serializedVersion: 4
@@ -15159,6 +15212,10 @@ PrefabInstance:
       propertyPath: taskUI
       value: 
       objectReference: {fileID: 1903930942}
+    - target: {fileID: 7546856692723670792, guid: 1cbf2adf55aa13b4c8edccefd289d9ee, type: 3}
+      propertyPath: notebookOpenedInteractable
+      value: 
+      objectReference: {fileID: 11400000, guid: 5f019cacdb2248b6b1c3cb23ce8d0db8, type: 2}
     - target: {fileID: 8507497931088565902, guid: 1cbf2adf55aa13b4c8edccefd289d9ee, type: 3}
       propertyPath: m_Name
       value: Player
@@ -15223,7 +15280,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6552965164468433931, guid: 1543c637dd8f1544c999f3587c800e9a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 950000003}
   m_SourcePrefab: {fileID: 100100000, guid: 1543c637dd8f1544c999f3587c800e9a, type: 3}
 --- !u!1001 &7969007092403872184
 PrefabInstance:
@@ -15235,7 +15295,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 272923410097035817, guid: 89b5a0cf9f829284aa61869166f669ee, type: 3}
       propertyPath: m_Name
-      value: Rie 1
+      value: Rie
       objectReference: {fileID: 0}
     - target: {fileID: 8012130705133957842, guid: 89b5a0cf9f829284aa61869166f669ee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15285,6 +15345,408 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 360680046}
   m_SourcePrefab: {fileID: 100100000, guid: 89b5a0cf9f829284aa61869166f669ee, type: 3}
+--- !u!1 &950000002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6552965164468433931, guid: 1543c637dd8f1544c999f3587c800e9a, type: 3}
+  m_PrefabInstance: {fileID: 5702785041346111136}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &950000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142900430e516334a9e92825fe6dcd87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  selfInteractable: {fileID: 0}
+  dialogues:
+  - conditions: []
+    inkJSON: {fileID: 4900000, guid: d635d5fa42dea6f48986c02304c4afd7, type: 3}
+    task: {fileID: 0}
+    stageInteractable: {fileID: 11400000, guid: e943dc9104044f58bcf32cb746ae4290, type: 2}
+  - conditions:
+    - flagType: 1
+      mustExist: 1
+      task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+      item: {fileID: 0}
+      interactable: {fileID: 0}
+    inkJSON: {fileID: 4900000, guid: ab2e8536a2ae0444ca56d3e6c75c4165, type: 3}
+    task: {fileID: 11400000, guid: 7760d3d94c664b81b3c70f072a41584f, type: 2}
+    stageInteractable: {fileID: 11400000, guid: 1da3b10046ed470899645707ea3571b2, type: 2}
+  task: {fileID: 0}
+  inkJSON: {fileID: 4900000, guid: d635d5fa42dea6f48986c02304c4afd7, type: 3}
+  defaultVisible: 1
+  placements:
+  - conditions:
+    - flagType: 1
+      mustExist: 1
+      task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+      item: {fileID: 0}
+      interactable: {fileID: 0}
+    visible: 1
+    targetPoint: {fileID: 1606618619}
+--- !u!1 &950000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950000011}
+  - component: {fileID: 950000012}
+  - component: {fileID: 950000013}
+  m_Layer: 0
+  m_Name: Cutscene Trigger 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &950000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.91, y: -1.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &950000012
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000010}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 10}
+  m_EdgeRadius: 0
+--- !u!114 &950000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a5fa714d48408a9c51b4fed006d12d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerOnce: 1
+  conditions: []
+  selfInteractable: {fileID: 0}
+  stageInteractable: {fileID: 0}
+  task: {fileID: 0}
+  inkJSON: {fileID: 4900000, guid: 614902bc5710a8e4da5d9ac2d4b58356, type: 3}
+--- !u!1 &950000030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950000031}
+  - component: {fileID: 950000032}
+  - component: {fileID: 950000033}
+  m_Layer: 0
+  m_Name: Cutscene Trigger 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &950000031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 42.1, y: -1.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &950000032
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000030}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 10}
+  m_EdgeRadius: 0
+--- !u!114 &950000033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a5fa714d48408a9c51b4fed006d12d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerOnce: 1
+  conditions: []
+  selfInteractable: {fileID: 11400000, guid: d4c464c21db14046a00fef6c4810add6, type: 2}
+  stageInteractable: {fileID: 0}
+  task: {fileID: 11400000, guid: 7760d3d94c664b81b3c70f072a41584f, type: 2}
+  inkJSON: {fileID: 4900000, guid: 02d637db947ceca43868350cd471db17, type: 3}
+--- !u!1 &950000040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950000041}
+  - component: {fileID: 950000042}
+  m_Layer: 0
+  m_Name: InvestigationEndTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &950000041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &950000042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 389d5d1d8bab4e32be2452a619e9de22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  conditions:
+  - flagType: 3
+    mustExist: 1
+    task: {fileID: 0}
+    item: {fileID: 0}
+    interactable: {fileID: 11400000, guid: e943dc9104044f58bcf32cb746ae4290, type: 2}
+  - flagType: 3
+    mustExist: 1
+    task: {fileID: 0}
+    item: {fileID: 0}
+    interactable: {fileID: 11400000, guid: 0786ec154cbe49ae84f4793d0e5ada54, type: 2}
+  - flagType: 3
+    mustExist: 1
+    task: {fileID: 0}
+    item: {fileID: 0}
+    interactable: {fileID: 11400000, guid: 3cc88bdf0284427188ce2a757b12cd4f, type: 2}
+  triggerOnce: 1
+  selfInteractable: {fileID: 0}
+  stageInteractable: {fileID: 11400000, guid: a184aba516ff4bf1ad77058d342776a5, type: 2}
+  task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+  inkJSON: {fileID: 4900000, guid: 51335bc659d5d7f4d99ddb83be235762, type: 3}
+--- !u!1 &950000050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950000051}
+  - component: {fileID: 950000052}
+  - component: {fileID: 950000053}
+  m_Layer: 0
+  m_Name: Cutscene Trigger Final
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &950000051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000050}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 89.5, y: -1.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &950000052
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000050}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 4, y: 10}
+  m_EdgeRadius: 0
+--- !u!114 &950000053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950000050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a5fa714d48408a9c51b4fed006d12d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerOnce: 1
+  conditions:
+  - flagType: 1
+    mustExist: 1
+    task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+    item: {fileID: 0}
+    interactable: {fileID: 0}
+  selfInteractable: {fileID: 0}
+  stageInteractable: {fileID: 11400000, guid: 1da3b10046ed470899645707ea3571b2, type: 2}
+  task: {fileID: 11400000, guid: 7760d3d94c664b81b3c70f072a41584f, type: 2}
+  inkJSON: {fileID: 4900000, guid: ab2e8536a2ae0444ca56d3e6c75c4165, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -15311,3 +15773,7 @@ SceneRoots:
   - {fileID: 613650338}
   - {fileID: 1874683616}
   - {fileID: 889369436}
+  - {fileID: 950000011}
+  - {fileID: 950000031}
+  - {fileID: 950000041}
+  - {fileID: 950000051}

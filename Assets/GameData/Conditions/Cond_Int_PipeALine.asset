@@ -9,8 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f71104d742d24f66a817ac05f1574c7b, type: 3}
-  m_Name: Cond_KeyClueUnlocked
+  m_Script: {fileID: 11500000, guid: 921b47763f49a7444b619f17c9f15882, type: 3}
+  m_Name: Cond_Int_PipeALine
   m_EditorClassIdentifier: 
-  requiredNotes:
-  - {fileID: 11400000, guid: 4b6411d8f300b79438ffbb809cf17b0e, type: 2}
+  target: {fileID: 11400000, guid: 0786ec154cbe49ae84f4793d0e5ada54, type: 2}

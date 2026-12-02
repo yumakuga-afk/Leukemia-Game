@@ -16,6 +16,6 @@ Ah! A little thing like this is nothing! # speaker: Bo
 Besides, sweet as you all have been, you've already done more than enough. # speaker: Bo
 Why, after this I bet I could have this whole place sprucened up by tomorrow! # speaker: Bo
 We'll be looking forward to it! # speaker: Detective & Rie
-\*Case \#3: Demo Discovery\*<br><br>Case Closed!
+\*Case \#3: Demo Discovery\*<br><br>Case Closed! # highlight
 ~ task_state = 2
 -> END

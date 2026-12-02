@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b754fa994117cf4e8552765e9699014, type: 3}
+  m_Name: Note_VacantVessel
+  m_EditorClassIdentifier: 
+  id: 891a31988a52409082fa8f77e24c3c7d
+  description: 
+  chapter: 1
+  isMilestone: 0
+  category: 0
+  title: Vacant Vessel
+  content: ==Vessels== are delivery superhighways for ==RBR== robots. To see one with nothing in it is strange, very strange.
+  illustration: {fileID: 0}
+  caption: 
+  conditions:
+  - {fileID: 11400000, guid: 385b4c7ea8644392b66c2cb4899ce992, type: 2}

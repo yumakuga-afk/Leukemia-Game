@@ -14,6 +14,7 @@ public class NoteUI : MonoBehaviour
 {
     [Header("Panel Root")]
     [SerializeField] private GameObject panel;
+    [SerializeField] private GameObject hudButton;
 
     [Header("Chapter Navigation")]
     [SerializeField] private TMP_Text chapterLabel;
@@ -59,6 +60,13 @@ public class NoteUI : MonoBehaviour
     {
         if (PanelRoot != null)
             PanelRoot.SetActive(false);
+
+        if (hudButton != null)
+        {
+            hudButton.SetActive(false);
+            if (hudButton.TryGetComponent<Button>(out var btn))
+                btn.onClick.AddListener(OpenFromHudButton);
+        }
 
         if (tabPhenomenon != null)
             tabPhenomenon.onClick.AddListener(() => SwitchCategory(NoteCategory.Phenomenon));
@@ -107,6 +115,20 @@ public class NoteUI : MonoBehaviour
             PrevChapter();
         else if (dPressed)
             NextChapter();
+    }
+
+    public void SetHudButtonVisible(bool visible)
+    {
+        if (hudButton != null)
+            hudButton.SetActive(visible);
+    }
+
+    public void OpenFromHudButton()
+    {
+        if (UIController.Instance != null)
+            UIController.Instance.OpenNote();
+        else
+            SetVisible(true);
     }
 
     public void SetVisible(bool visible)
@@ -202,7 +224,7 @@ public class NoteUI : MonoBehaviour
     private void UpdateHeaderAndTabs()
     {
         if (chapterLabel != null)
-            chapterLabel.text = $"第 {currentChapter} 阶段";
+            chapterLabel.text = $"Chapter {currentChapter}";
 
         var chapters = NotebookSystem.Instance != null
             ? NotebookSystem.Instance.GetUnlockedChapters()
@@ -239,7 +261,7 @@ public class NoteUI : MonoBehaviour
 
         // 如果是阶段性总结笔记，在按钮文字添加高亮前缀
         if (note.isMilestone)
-            displayTitle = $"★ {displayTitle}";
+            displayTitle = $"* {displayTitle}";
 
         var label = btn.GetComponentInChildren<TMP_Text>();
         if (label != null)
@@ -280,8 +302,8 @@ public class NoteUI : MonoBehaviour
         if (categoryBadge != null)
         {
             categoryBadge.text = note.category == NoteCategory.Phenomenon
-                ? "【游戏现象观察】"
-                : "【医学与科学真相】";
+                ? "[Phenomenon]"
+                : "[Medical Knowledge]";
         }
 
         if (milestoneBadge != null)

@@ -7,6 +7,6 @@ VAR has_required_objects   = 0
 
 === talk ===
 It looks like this sign has directions.
-VTS <\--<br><br>Pulmonary Windworks --\>
-\*Observation added to Detective Notebook: General Location.\*
+==VTS== <\--<br><br>==Pulmonary Windworks== --\>
+\*Observation added to Detective Notebook: General Location.\* # highlight
 -> END

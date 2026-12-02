@@ -14,6 +14,7 @@ public class UIController : MonoBehaviour
     [SerializeField] private TaskUI taskUI;
     [SerializeField] private NoteUI noteUI;
     [SerializeField] private GameObject notebookButton; // 笔记本入口按钮
+    [SerializeField] private InteractableDefinition notebookOpenedInteractable; // 首次打开笔记本时记录的标记
 
     [SerializeField] private InputActionReference taskToggle;
     [SerializeField] private InputActionReference noteToggle;
@@ -109,6 +110,8 @@ public class UIController : MonoBehaviour
     {
         if (notebookButton != null)
             notebookButton.SetActive(show);
+        else
+            noteUI?.SetHudButtonVisible(show);
     }
 
     public void OpenTask()
@@ -124,6 +127,9 @@ public class UIController : MonoBehaviour
     public void OpenNote()
     {
         if (noteUI == null) return;
+
+        if (notebookOpenedInteractable != null)
+            InteractableRegistry.Instance?.MarkInteracted(notebookOpenedInteractable);
 
         // 先开新界面再关旧界面，确保切换期间输入锁不会中断
         noteUI.SetVisible(true);

@@ -243,6 +243,149 @@ public class NPCInteractableTests
         }
     }
 
+    [Test]
+    public void NPCInteractable_StagePlacements_ToggleVisibilityAndMovePosition()
+    {
+        var moveInt = CreateGuidAsset<InteractableDefinition>("guid-int-move");
+        var hideInt = CreateGuidAsset<InteractableDefinition>("guid-int-hide");
+        var spriteRenderer = npcGo.AddComponent<SpriteRenderer>();
+        var collider = npcGo.AddComponent<BoxCollider2D>();
+        var stagePointGo = new GameObject("StagePoint");
+        stagePointGo.transform.position = new Vector3(12f, 3f, 0f);
+
+        try
+        {
+            npcGo.transform.position = new Vector3(1f, 2f, 0f);
+            npc.defaultVisible = true;
+            npc.placements.Add(new StagePlacement
+            {
+                conditions = new System.Collections.Generic.List<FlagCondition>
+                {
+                    new FlagCondition
+                    {
+                        flagType = WorldFlagType.Interacted,
+                        mustExist = true,
+                        interactable = moveInt
+                    }
+                },
+                visible = true,
+                targetPoint = stagePointGo.transform
+            });
+            npc.placements.Add(new StagePlacement
+            {
+                conditions = new System.Collections.Generic.List<FlagCondition>
+                {
+                    new FlagCondition
+                    {
+                        flagType = WorldFlagType.Interacted,
+                        mustExist = true,
+                        interactable = hideInt
+                    }
+                },
+                visible = false
+            });
+
+            InvokeLifecycle(npc, "Awake");
+            InvokeLifecycle(npc, "OnEnable");
+            npc.RefreshStage();
+
+            Assert.IsTrue(spriteRenderer.enabled);
+            Assert.IsTrue(collider.enabled);
+            Assert.AreEqual(new Vector3(1f, 2f, 0f), npcGo.transform.position);
+
+            interactableRegistry.MarkInteracted(moveInt);
+            Assert.IsTrue(spriteRenderer.enabled);
+            Assert.IsTrue(collider.enabled);
+            Assert.AreEqual(new Vector3(12f, 3f, 0f), npcGo.transform.position);
+
+            // 对话期间不瞬移
+            var isTalkingField = typeof(NPCInteractable).GetField(
+                "isTalking",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            isTalkingField.SetValue(npc, true);
+            interactableRegistry.MarkInteracted(hideInt);
+            Assert.IsTrue(spriteRenderer.enabled);
+            Assert.AreEqual(new Vector3(12f, 3f, 0f), npcGo.transform.position);
+
+            isTalkingField.SetValue(npc, false);
+            npc.RefreshStage();
+            Assert.IsFalse(spriteRenderer.enabled);
+            Assert.IsFalse(collider.enabled);
+        }
+        finally
+        {
+            InvokeLifecycle(npc, "OnDisable");
+            Object.DestroyImmediate(stagePointGo);
+            Object.DestroyImmediate(moveInt);
+            Object.DestroyImmediate(hideInt);
+        }
+    }
+
+    [Test]
+    public void DialogueTrigger_SilentMode_MarksInteractable()
+    {
+        var exitInt = CreateGuidAsset<InteractableDefinition>("guid-int-silent");
+        var triggerGo = new GameObject("TestTrigger");
+        var trigger = triggerGo.AddComponent<DialogueTrigger>();
+
+        try
+        {
+            trigger.selfInteractable = exitInt;
+            trigger.inkJSON = null;
+
+            Assert.IsTrue(trigger.TryTrigger());
+            Assert.IsTrue(worldState.HasInteractedFlag(exitInt));
+            Assert.IsFalse(trigger.TryTrigger()); // triggerOnce = true
+        }
+        finally
+        {
+            Object.DestroyImmediate(triggerGo);
+            Object.DestroyImmediate(exitInt);
+        }
+    }
+
+    [Test]
+    public void TaskCompletion_SetsMapFlagKey_AndDisablesMapObstacle()
+    {
+        var task = CreateGuidAsset<TaskDefinition>("guid-task-case2");
+        task.changesMap = true;
+        task.mapFlagKey = "WindworksPathUnlocked";
+
+        var wallGo = new GameObject("TestWall");
+        var obstacle = wallGo.AddComponent<MapObstacle>();
+        typeof(MapObstacle)
+            .GetField("targetFlagKey", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(obstacle, "WindworksPathUnlocked");
+
+        try
+        {
+            InvokeLifecycle(obstacle, "OnEnable");
+            obstacle.Refresh();
+            Assert.IsTrue(wallGo.activeSelf);
+
+            taskManager.AcceptTask(task);
+            Assert.IsTrue(wallGo.activeSelf);
+
+            taskManager.CompleteTask(task);
+            Assert.IsTrue(worldState.HasFlag("WindworksPathUnlocked"));
+            Assert.IsFalse(wallGo.activeSelf);
+        }
+        finally
+        {
+            InvokeLifecycle(obstacle, "OnDisable");
+            Object.DestroyImmediate(wallGo);
+            Object.DestroyImmediate(task);
+        }
+    }
+
+    [Test]
+    public void TextHighlightUtil_FormatsMarkdownAndTags()
+    {
+        var color = new Color(1f, 0.8f, 0.2f);
+        string formatted = TextHighlightUtil.Format("Go to ==Outpost 6== and check <hl>RBR</hl>.", color);
+        Assert.AreEqual("Go to <color=#FFCC33><b>Outpost 6</b></color> and check <color=#FFCC33><b>RBR</b></color>.", formatted);
+    }
+
     private static T CreateGuidAsset<T>(string guid) where T : ScriptableGuidObject
     {
         var asset = ScriptableObject.CreateInstance<T>();

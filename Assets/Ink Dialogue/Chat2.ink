@@ -6,6 +6,10 @@ VAR has_required_objects   = 0
 -> talk
 
 === talk ===
+{ task_state >= 1:
+    We should head to ==Outpost 6== on the opposite side of town, Detective! # speaker: Rie
+    -> END
+}
 Rie! It's a pleasure to meet you Rie! # speaker: Detective
 Assistant researcher Rie reporting for duty!. # speaker: Rie
 Sorry I’m late! What a delay, huh? # speaker: Detective

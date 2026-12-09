@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb415482a5ee4774b87f53654b634c70, type: 3}
   m_Name: Int_RuinsDoor
   m_EditorClassIdentifier: 
-  interactableId: ruins_door
+  id: fc44c0b3898e59144b9775adcd5d8b5c
+  description: 

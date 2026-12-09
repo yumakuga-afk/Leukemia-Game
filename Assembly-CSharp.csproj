@@ -118,6 +118,7 @@
     <Compile Include="Assets\Script\Condition\TaskStateCondition.cs" />
     <Compile Include="Assets\Script\UI\ScrollToSelected.cs" />
     <Compile Include="Assets\ScriptsOld\Cheat.cs" />
+    <Compile Include="Assets\Script\UI\MainMenuUI.cs" />
     <Compile Include="Assets\ScriptsOld\Dialogue\Chat3.cs" />
     <Compile Include="Assets\ScriptsOld\Event1.cs" />
     <Compile Include="Assets\ScriptsOld\Interactable2D.cs" />

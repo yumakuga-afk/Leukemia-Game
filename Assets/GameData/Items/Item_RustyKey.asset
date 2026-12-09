@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad99e133599e64e49aeef51d4a3838d4, type: 3}
   m_Name: Item_RustyKey
   m_EditorClassIdentifier: 
-  itemId: item_ursty_key
-  hasNote: 1
+  id: 3d1790e43058ef34b9bf9aaa3ebeacfe
+  description: 

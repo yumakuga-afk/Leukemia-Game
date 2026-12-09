@@ -2,6 +2,8 @@ using System.Reflection;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.OnScreen;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -193,6 +195,137 @@ public class MobileControlsTests
         {
             DialogueUI.Instance = null;
             Object.DestroyImmediate(root);
+        }
+    }
+
+    [Test]
+    public void DialogueUI_ConfigureTapAdvanceButton_DisablesNonChoiceRaycastsAndOrdersBeforeChoices()
+    {
+        GameObject root = new GameObject("DialogueUIConfigTest");
+        GameObject panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+        GameObject btnGo = new GameObject("TapAdvanceOverlay", typeof(RectTransform), typeof(Image), typeof(Button));
+        GameObject contentGo = new GameObject("ContentText", typeof(RectTransform), typeof(TextMeshProUGUI));
+        GameObject speakerGo = new GameObject("Speaker", typeof(RectTransform), typeof(Image));
+        GameObject choices = new GameObject("ChoiceRoot", typeof(RectTransform), typeof(Image));
+        GameObject choiceItem = new GameObject("ChoiceBtn", typeof(RectTransform), typeof(Image));
+
+        panel.transform.SetParent(root.transform, false);
+        btnGo.transform.SetParent(panel.transform, false);
+        choices.transform.SetParent(panel.transform, false);
+        contentGo.transform.SetParent(panel.transform, false);
+        speakerGo.transform.SetParent(panel.transform, false);
+        choiceItem.transform.SetParent(choices.transform, false);
+
+        DialogueUI dialogueUI = root.AddComponent<DialogueUI>();
+        SetField(dialogueUI, "panel", panel);
+        SetField(dialogueUI, "choiceContainer", choices);
+        SetField(dialogueUI, "tapAdvanceButton", btnGo.GetComponent<Button>());
+
+        try
+        {
+            Invoke(dialogueUI, "Awake");
+
+            Assert.IsFalse(panel.GetComponent<Image>().raycastTarget);
+            Assert.IsFalse(contentGo.GetComponent<TextMeshProUGUI>().raycastTarget);
+            Assert.IsFalse(speakerGo.GetComponent<Image>().raycastTarget);
+            Assert.IsTrue(choices.GetComponent<Image>().raycastTarget);
+            Assert.IsTrue(choiceItem.GetComponent<Image>().raycastTarget);
+            Assert.IsTrue(btnGo.GetComponent<Image>().raycastTarget);
+            Assert.AreEqual(Navigation.Mode.None, btnGo.GetComponent<Button>().navigation.mode);
+            Assert.Less(btnGo.transform.GetSiblingIndex(), choices.transform.GetSiblingIndex());
+        }
+        finally
+        {
+            DialogueUI.Instance = null;
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    [Test]
+    public void DialogueUI_PointerDown_AdvancesImmediatelyWithoutDoubleTriggeringOnClick()
+    {
+        GameObject root = new GameObject("DialogueUIPointerTest");
+        GameObject panel = new GameObject("Panel");
+        GameObject choices = new GameObject("Choices");
+        GameObject btnGo = new GameObject("TapAdvance", typeof(RectTransform), typeof(Image), typeof(Button));
+        panel.transform.SetParent(root.transform, false);
+        choices.transform.SetParent(panel.transform, false);
+        btnGo.transform.SetParent(panel.transform, false);
+
+        DialogueUI dialogueUI = root.AddComponent<DialogueUI>();
+        SetField(dialogueUI, "panel", panel);
+        SetField(dialogueUI, "choiceContainer", choices);
+        SetField(dialogueUI, "tapAdvanceButton", btnGo.GetComponent<Button>());
+
+        try
+        {
+            Invoke(dialogueUI, "Awake");
+            panel.SetActive(true);
+            choices.SetActive(false);
+
+            // 右键按下不应推进
+            var rightDown = new PointerEventData(null)
+            {
+                button = PointerEventData.InputButton.Right,
+                pointerId = -2
+            };
+            ExecuteEvents.Execute(btnGo, rightDown, ExecuteEvents.pointerDownHandler);
+            Assert.IsFalse(GetField<bool>(dialogueUI, "advanceRequested"));
+
+            // 左键按下立即推进
+            var leftDown = new PointerEventData(null)
+            {
+                button = PointerEventData.InputButton.Left,
+                pointerId = -1
+            };
+            ExecuteEvents.Execute(btnGo, leftDown, ExecuteEvents.pointerDownHandler);
+            Assert.IsTrue(GetField<bool>(dialogueUI, "advanceRequested"));
+
+            // 同一次点击随后的 onClick 应被抑制，防止连跳
+            SetField(dialogueUI, "advanceRequested", false);
+            btnGo.GetComponent<Button>().onClick.Invoke();
+            Assert.IsFalse(GetField<bool>(dialogueUI, "advanceRequested"));
+        }
+        finally
+        {
+            DialogueUI.Instance = null;
+            Object.DestroyImmediate(root);
+        }
+    }
+
+    [Test]
+    public void DialogueUI_OnDisable_KeepsSharedClickActionEnabled()
+    {
+        var asset = ScriptableObject.CreateInstance<InputActionAsset>();
+        var map = new InputActionMap("UI");
+        var clickAction = map.AddAction("Click", InputActionType.Button, "<Mouse>/leftButton");
+        asset.AddActionMap(map);
+        var actionRef = InputActionReference.Create(clickAction);
+
+        GameObject root = new GameObject("DialogueUIActionTest");
+        GameObject panel = new GameObject("Panel");
+        panel.transform.SetParent(root.transform, false);
+
+        DialogueUI dialogueUI = root.AddComponent<DialogueUI>();
+        SetField(dialogueUI, "panel", panel);
+        SetField(dialogueUI, "clickCatcher", actionRef);
+
+        try
+        {
+            Invoke(dialogueUI, "Awake");
+            Invoke(dialogueUI, "OnEnable");
+            Assert.IsTrue(clickAction.enabled);
+
+            Invoke(dialogueUI, "OnDisable");
+            Assert.IsTrue(clickAction.enabled);
+        }
+        finally
+        {
+            DialogueUI.Instance = null;
+            clickAction.Disable();
+            Object.DestroyImmediate(root);
+            Object.DestroyImmediate(actionRef);
+            Object.DestroyImmediate(asset);
         }
     }
 

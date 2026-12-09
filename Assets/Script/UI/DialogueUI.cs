@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
@@ -34,7 +35,8 @@ public class DialogueUI : MonoBehaviour
     public float charInterval = 0.03f;
 
     
-    private bool advanceRequested;      
+    private bool advanceRequested;
+    private bool suppressNextTapClick;
     private Coroutine typeRoutine;
     private readonly List<Button> choiceButtons = new();
 
@@ -43,10 +45,10 @@ public class DialogueUI : MonoBehaviour
         if(Instance !=null)
             return;
         Instance = this;
-        panel.SetActive(false);
+        if (panel != null)
+            panel.SetActive(false);
 
-        if (tapAdvanceButton != null)
-            tapAdvanceButton.onClick.AddListener(RequestAdvance);
+        ConfigureTapAdvanceButton();
     }
 
     void OnEnable()
@@ -61,13 +63,15 @@ public class DialogueUI : MonoBehaviour
     {
         if (clickCatcher != null)
         {
-            clickCatcher.action.Disable();
             clickCatcher.action.performed -= OnClickCatcher;
         }
     }
 
     public void SetVisible(bool shouldShow)
     {
+        if (!shouldShow)
+            suppressNextTapClick = false;
+
         if (panel != null)
             panel.SetActive(shouldShow);
     }
@@ -93,7 +97,7 @@ public class DialogueUI : MonoBehaviour
 
         contentText.text = formattedText;
         contentText.maxVisibleCharacters = 0;
-        // contentText.ForceMeshUpdate();
+        contentText.ForceMeshUpdate();
         // just wait a frame to updata mesh
         yield return null;
         int total = contentText.textInfo.characterCount;
@@ -167,6 +171,68 @@ public class DialogueUI : MonoBehaviour
     }
 
 
+    private void ConfigureTapAdvanceButton()
+    {
+        if (panel != null)
+        {
+            Transform choiceRoot = choiceContainer != null ? choiceContainer.transform : null;
+            Transform tapTransform = tapAdvanceButton != null ? tapAdvanceButton.transform : null;
+
+            foreach (Graphic graphic in panel.GetComponentsInChildren<Graphic>(true))
+            {
+                if (graphic == null) continue;
+                Transform t = graphic.transform;
+                if (choiceRoot != null && t.IsChildOf(choiceRoot)) continue;
+                if (tapTransform != null && t.IsChildOf(tapTransform)) continue;
+                graphic.raycastTarget = false;
+            }
+        }
+
+        if (tapAdvanceButton == null) return;
+
+        Navigation nav = tapAdvanceButton.navigation;
+        nav.mode = Navigation.Mode.None;
+        tapAdvanceButton.navigation = nav;
+
+        if (panel != null && tapAdvanceButton.transform.parent == panel.transform)
+        {
+            tapAdvanceButton.transform.SetAsLastSibling();
+            if (choiceContainer != null && choiceContainer.transform.parent == panel.transform)
+                choiceContainer.transform.SetAsLastSibling();
+        }
+
+        tapAdvanceButton.onClick.AddListener(OnTapButtonClicked);
+
+        if (!tapAdvanceButton.TryGetComponent<EventTrigger>(out var trigger))
+            trigger = tapAdvanceButton.gameObject.AddComponent<EventTrigger>();
+
+        var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerDown };
+        entry.callback.AddListener(OnTapPointerDown);
+        trigger.triggers.Add(entry);
+    }
+
+    private void OnTapPointerDown(BaseEventData eventData)
+    {
+        if (eventData is PointerEventData pointerData &&
+            pointerData.pointerId < 0 &&
+            pointerData.button != PointerEventData.InputButton.Left)
+            return;
+
+        suppressNextTapClick = true;
+        RequestAdvance();
+    }
+
+    private void OnTapButtonClicked()
+    {
+        if (suppressNextTapClick)
+        {
+            suppressNextTapClick = false;
+            return;
+        }
+
+        RequestAdvance();
+    }
+
     private void OnClickCatcher(InputAction.CallbackContext context)
     {
         if (context.control?.device is UnityEngine.InputSystem.Pointer) return;
@@ -175,13 +241,14 @@ public class DialogueUI : MonoBehaviour
 
     public void RequestAdvance()
     {
-        if (panel == null || !panel.activeInHierarchy || choiceContainer.activeSelf) return;
+        if (panel == null || !panel.activeInHierarchy || (choiceContainer != null && choiceContainer.activeSelf)) return;
 
         advanceRequested = true;
     }
 
     private string ExtractSpeaker(List<string> tags)
     {
+        if (tags == null) return null;
         foreach (var t in tags)
         {
             var trim = t.Trim();

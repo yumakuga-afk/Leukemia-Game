@@ -334,13 +334,12 @@ public static class MobileControlsSetupTools
                 panelRt.anchoredPosition = new Vector2(0f, -40f);
                 panelRt.sizeDelta = new Vector2(1280f, 320f);
 
-                // 添加全屏透明轻触遮罩（置于首子节点，确保 ChoiceRoot 在其上层不被挡住）
+                // 添加全屏透明轻触遮罩（置于 ChoiceRoot 紧前方，避免被正文文本/名牌遮挡且不挡住选项）
                 Transform tapOverlay = dlgPanel.Find("TapAdvanceOverlay");
                 Button tapButton;
                 if (tapOverlay == null)
                 {
                     GameObject tapGo = CreateUIObject("TapAdvanceOverlay", dlgPanel);
-                    tapGo.transform.SetAsFirstSibling();
                     RectTransform tapRt = tapGo.GetComponent<RectTransform>();
                     tapRt.anchorMin = new Vector2(0.5f, 0.5f);
                     tapRt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -354,16 +353,36 @@ public static class MobileControlsSetupTools
 
                     tapButton = tapGo.AddComponent<Button>();
                     tapButton.transition = Selectable.Transition.None;
+                    tapOverlay = tapGo.transform;
                 }
                 else
                 {
-                    tapOverlay.SetAsFirstSibling();
                     tapButton = tapOverlay.GetComponent<Button>();
                 }
 
+                if (tapButton != null)
+                {
+                    Navigation nav = tapButton.navigation;
+                    nav.mode = Navigation.Mode.None;
+                    tapButton.navigation = nav;
+                }
+
                 Transform choiceRoot = dlgPanel.Find("ChoiceRoot");
+                foreach (Graphic graphic in dlgPanel.GetComponentsInChildren<Graphic>(true))
+                {
+                    if (graphic == null) continue;
+                    Transform t = graphic.transform;
+                    if (choiceRoot != null && t.IsChildOf(choiceRoot)) continue;
+                    if (tapOverlay != null && t.IsChildOf(tapOverlay)) continue;
+                    graphic.raycastTarget = false;
+                }
+
+                if (tapOverlay != null)
+                    tapOverlay.SetAsLastSibling();
+
                 if (choiceRoot != null)
                 {
+                    choiceRoot.SetAsLastSibling();
                     RectTransform choiceRt = choiceRoot.GetComponent<RectTransform>();
                     choiceRt.anchorMin = new Vector2(0.5f, 0f);
                     choiceRt.anchorMax = new Vector2(0.5f, 0f);

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b83fd277cf61784448c308d8d2bb73d8, type: 3}
+  m_Name: Task_Case3_DemoDiscovery 1
+  m_EditorClassIdentifier: 
+  id: 88b90e201a2d17d409f65a4d5b19b6d2
+  description: '==Vein Transport System== Platform 3 at 8:00.  A white blood cell
+    will be waiting to receive you. Their name is ==Rie==. '
+  requiredItems: []
+  requiredInteractables:
+  - {fileID: 11400000, guid: 1da3b10046ed470899645707ea3571b2, type: 2}
+  title: 'Case #1: ???'
+  target: ==Please, save the city.==
+  changesMap: 0
+  mapFlagKey: 

@@ -742,7 +742,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 286119781}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 39.83, y: -1.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -931,7 +931,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 347793525}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1958,6 +1958,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4920998832417968862, guid: 40253cdc4a47d3f43aa79e9908fe3867, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6840186182155551368, guid: 40253cdc4a47d3f43aa79e9908fe3867, type: 3}
       propertyPath: m_Name
       value: MobileControlsCanvas
@@ -3413,7 +3417,7 @@ MonoBehaviour:
   conditions: []
   selfInteractable: {fileID: 0}
   stageInteractable: {fileID: 0}
-  task: {fileID: 0}
+  task: {fileID: 11400000, guid: 88b90e201a2d17d409f65a4d5b19b6d2, type: 2}
   inkJSON: {fileID: 4900000, guid: 614902bc5710a8e4da5d9ac2d4b58356, type: 3}
 --- !u!1 &950000030
 GameObject:
@@ -3603,7 +3607,7 @@ Transform:
   m_GameObject: {fileID: 950000050}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 89.5, y: -1.53, z: 0}
+  m_LocalPosition: {x: 89.15, y: -1.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3670,7 +3674,7 @@ MonoBehaviour:
   conditions:
   - flagType: 1
     mustExist: 1
-    task: {fileID: 11400000, guid: 6932d6e829574d6aab0d67c334cddf7f, type: 2}
+    task: {fileID: 11400000, guid: 88b90e201a2d17d409f65a4d5b19b6d2, type: 2}
     item: {fileID: 0}
     interactable: {fileID: 0}
   selfInteractable: {fileID: 0}

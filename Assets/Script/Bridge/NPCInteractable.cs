@@ -199,6 +199,7 @@ public class NPCInteractable : InteractableObject
                     visible = p.visible;
                     if (p.visible && p.targetPoint != null)
                         targetPos = p.targetPoint.position;
+                        transform.rotation = p.targetPoint.rotation;
                     break;
                 }
             }
